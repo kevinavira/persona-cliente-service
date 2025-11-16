@@ -2,6 +2,7 @@ package com.ejemplo.persona_cliente_service.service;
 
 
 import com.ejemplo.persona_cliente_service.personacliente.entity.Cliente;
+import com.ejemplo.persona_cliente_service.personacliente.entity.Cuenta;
 import com.ejemplo.persona_cliente_service.repository.ClienteRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
@@ -23,6 +24,11 @@ public class ClienteService {
     public Cliente findById(Long id) {
         return clienteRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
+    }
+
+    public Cliente findByClienteId(String numeroCuenta) {
+        return clienteRepository.findByClienteId(numeroCuenta)
+                .orElseThrow(() -> new RuntimeException("Cuenta no encontrada"));
     }
 
     @Transactional
